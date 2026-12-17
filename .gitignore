@@ -1,0 +1,9 @@
+.build/
+build/
+.swiftpm/
+*.dmg
+.DS_Store
+*.p12
+*.key
+*.csr
+*.keychain-db

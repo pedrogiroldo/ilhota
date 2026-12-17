@@ -109,9 +109,7 @@ O ícone é desenhado em código: `Tools/make-icon.sh` gera `Resources/AppIcon.i
 
 ## Créditos
 
-Inspirada no [Alcove](https://tryalcove.com), de Henrik Ruscon, e na Dynamic Island do iPhone. Se você
-gosta da ideia e quer algo mais completo e com suporte, considere comprar o Alcove. A Ilhota foi escrita
-do zero e não contém código nem arquivos de outros apps.
+Inspirada no [Alcove](https://tryalcove.com), de Henrik Ruscon, e na Dynamic Island do iPhone.
 
 ## Licença
 

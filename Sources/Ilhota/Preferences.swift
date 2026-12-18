@@ -48,6 +48,7 @@ enum Prefs {
     static let calendarStart = Pref(key: "calendar.start", fallback: true)
     static let calendarDuration = Pref(key: "calendar.duration", fallback: 6.0)
     static let calendarSound = Pref(key: "calendar.sound", fallback: true)
+    static let calendarHidden = Pref(key: "calendar.hidden", fallback: [String]())
 
     static let timers = Pref(key: "timers.enabled", fallback: true)
     static let timersSound = Pref(key: "timers.sound", fallback: true)

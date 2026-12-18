@@ -11,10 +11,22 @@ struct UpcomingEvent: Identifiable, Equatable {
     let meeting: String?
 }
 
+/// A calendar the user can show or hide on the island.
+struct CalendarInfo: Identifiable, Equatable {
+    let id: String
+    let title: String
+    let account: String
+    let color: NSColor
+}
+
 @MainActor
 final class CalendarController: ObservableObject {
     @Published private(set) var events: [UpcomingEvent] = []
     @Published private(set) var hasAccess = false
+    /// Every event calendar on this Mac, sorted by account and then by name.
+    @Published private(set) var calendars: [CalendarInfo] = []
+    /// Calendars switched off in Settings. Stored as hidden (not shown) so new calendars appear by default.
+    @Published private(set) var hiddenCalendars = Set(Prefs.calendarHidden.value)
 
     /// Event being announced, and the moment the announcement refers to.
     @Published private(set) var announced: UpcomingEvent?
@@ -45,11 +57,32 @@ final class CalendarController: ObservableObject {
         }
     }
 
+    func isShown(_ calendar: CalendarInfo) -> Bool { !hiddenCalendars.contains(calendar.id) }
+
+    func setShown(_ shown: Bool, _ calendar: CalendarInfo) {
+        if shown { hiddenCalendars.remove(calendar.id) } else { hiddenCalendars.insert(calendar.id) }
+        UserDefaults.standard.set(hiddenCalendars.sorted(), forKey: Prefs.calendarHidden.key)
+        reload()
+    }
+
     func reload() {
-        guard hasAccess else { events = []; return }
+        guard hasAccess else { events = []; calendars = []; return }
+        let all = store.calendars(for: .event)
+        let infos = all.map { (c: EKCalendar) -> CalendarInfo in
+            CalendarInfo(id: c.calendarIdentifier, title: c.title,
+                         account: c.source?.title ?? "", color: c.color ?? .systemBlue)
+        }
+        .sorted(by: Self.calendarOrder)
+        if infos != calendars { calendars = infos }
+
+        let visible = all.filter { !hiddenCalendars.contains($0.calendarIdentifier) }
+        guard !visible.isEmpty else {
+            if !events.isEmpty { events = [] }
+            return
+        }
         let now = Date()
         let end = Calendar.current.date(byAdding: .day, value: 7, to: Calendar.current.startOfDay(for: now))!
-        let predicate = store.predicateForEvents(withStart: now, end: end, calendars: nil)
+        let predicate = store.predicateForEvents(withStart: now, end: end, calendars: visible)
         let upcoming = store.events(matching: predicate)
             .filter { !$0.isAllDay && $0.endDate > now }
             .sorted { $0.startDate < $1.startDate }
@@ -101,6 +134,11 @@ final class CalendarController: ObservableObject {
 
     func preview() { announced = events.first { $0.start > Date() } ?? events.first }
 
+
+    private static func calendarOrder(_ a: CalendarInfo, _ b: CalendarInfo) -> Bool {
+        if a.account != b.account { return a.account.localizedStandardCompare(b.account) == .orderedAscending }
+        return a.title.localizedStandardCompare(b.title) == .orderedAscending
+    }
 
     private static func meetingName(_ e: EKEvent) -> String? {
         let text = [e.url?.absoluteString, e.location, e.notes].compactMap { $0 }.joined(separator: " ")

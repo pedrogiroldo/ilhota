@@ -28,7 +28,7 @@ Passe o mouse ou clique no notch e a ilha se abre. Deslize para baixo para troca
 
 - **Tocando agora**: capa, título, barra de progresso que dá para arrastar e controles de qualquer app
   (Spotify, Música, navegador…). Com o notch fechado, a capa e um waveform ficam dos lados.
-- **Calendário**: os próximos compromissos de hoje e amanhã, com o link da reunião.
+- **Calendário**: os próximos compromissos de hoje e amanhã, com o link da reunião. Escolha nos Ajustes quais calendários aparecem.
 - **Timers**: um clique para 1, 5, 10 ou 25 minutos.
 
 E quando algo acontece, a ilha avisa e some sozinha:

@@ -30,7 +30,7 @@ Hover over or click the notch and the island opens. Swipe down to switch pages.
 
 - **Now Playing**: cover art, title, a draggable progress bar and controls for any app
   (Spotify, Music, your browser…). With the notch closed, the cover and a waveform sit on either side.
-- **Calendar**: your next events today and tomorrow, with the meeting link.
+- **Calendar**: your next events today and tomorrow, with the meeting link. Choose which calendars show up in Settings.
 - **Timers**: one click for 1, 5, 10 or 25 minutes.
 
 And when something happens, the island lets you know and then hides again:

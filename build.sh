@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP_ID="com.giroldo.ilhota"
-VERSION="1.0.0"
-BUILD_NUMBER="1"
+VERSION="1.1.0"
+BUILD_NUMBER="2"
 # mediaremoted (macOS 15.4+) only answers clients signed with a "com.apple." identifier.
 HELPER_ID="com.apple.ilhota.mediahelper"
 # Signing: the local certificate from ./make-cert.sh when it exists (macOS then keeps the

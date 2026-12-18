@@ -415,6 +415,36 @@ private struct CalendarSettings: View {
             SoundToggle(title: "Tocar som", sound: .event, isOn: $sound)
         }
         .disabled(!enabled)
+        if calendar.hasAccess {
+            ForEach(accounts, id: \.self) { account in
+                Section {
+                    ForEach(calendar.calendars.filter { $0.account == account }) { c in
+                        Toggle(isOn: Binding(get: { calendar.isShown(c) }, set: { calendar.setShown($0, c) })) {
+                            HStack(spacing: 8) {
+                                Circle().fill(Color(nsColor: c.color)).frame(width: 10, height: 10)
+                                Text(c.title)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(account == accounts.first ? "Calendários · \(account)" : account)
+                } footer: {
+                    if account == accounts.last {
+                        FooterText("Os eventos dos calendários desligados não aparecem na ilha nem geram avisos.")
+                    }
+                }
+            }
+            .disabled(!enabled)
+        } else {
+            Section("Calendários") {
+                FooterText("Permita o acesso ao Calendário em Geral para escolher quais calendários aparecem.")
+            }
+        }
+    }
+
+    private var accounts: [String] {
+        var seen = Set<String>()
+        return calendar.calendars.map(\.account).filter { seen.insert($0).inserted }
     }
 }
 

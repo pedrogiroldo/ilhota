@@ -1,117 +1,122 @@
 <p align="center">
-  <img src="docs/icon.png" width="160" alt="Ícone da Ilhota">
+  <img src="docs/icon.png" width="160" alt="Ilhota icon">
 </p>
 
 <h1 align="center">Ilhota</h1>
 
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
 <p align="center">
-  Uma ilha no notch do seu Mac: música, calendário, timers e avisos do sistema,<br>
-  com animações que parecem feitas pela Apple.
+  An island in your Mac's notch: music, calendar, timers and system alerts,<br>
+  with animations that feel like Apple made them.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Baixar a última versão</b></a> ·
-  macOS 15 ou mais novo · Apple Silicon e Intel · grátis e de código aberto (GPL-3.0)
+  <a href="../../releases/latest"><b>Download the latest version</b></a> ·
+  macOS 15 or later · Apple Silicon and Intel · free and open source (GPL-3.0)
 </p>
 
 <p align="center">
-  <img src="docs/hero.png" alt="A Ilhota aberta mostrando a música que está tocando">
+  <img src="docs/hero.png" alt="Ilhota open, showing the song that is playing">
 </p>
 
-## O que ela faz
+> The app's interface is in Portuguese for now.
 
-Passe o mouse ou clique no notch e a ilha se abre. Deslize para baixo para trocar de página.
+## What it does
 
-<p align="center"><img src="docs/pages.png" alt="Páginas da ilha: Tocando agora, Calendário e Timers"></p>
+Hover over or click the notch and the island opens. Swipe down to switch pages.
 
-- **Tocando agora**: capa, título, barra de progresso que dá para arrastar e controles de qualquer app
-  (Spotify, Música, navegador…). Com o notch fechado, a capa e um waveform ficam dos lados.
-- **Calendário**: os próximos compromissos de hoje e amanhã, com o link da reunião.
-- **Timers**: um clique para 1, 5, 10 ou 25 minutos.
+<p align="center"><img src="docs/pages.png" alt="Island pages: Now Playing, Calendar and Timers"></p>
 
-E quando algo acontece, a ilha avisa e some sozinha:
+- **Now Playing**: cover art, title, a draggable progress bar and controls for any app
+  (Spotify, Music, your browser…). With the notch closed, the cover and a waveform sit on either side.
+- **Calendar**: your next events today and tomorrow, with the meeting link.
+- **Timers**: one click for 1, 5, 10 or 25 minutes.
 
-<p align="center"><img src="docs/alerts.png" alt="Avisos: nova faixa, volume, carregador, evento, Foco e fone conectado"></p>
+And when something happens, the island lets you know and then hides again:
 
-- Nova música, volume e brilho, carregador ligado e bateria fraca.
-- Evento chegando e evento começando.
-- Modo Foco ligado ou desligado.
-- Fone Bluetooth conectado, com a bateria dele.
+<p align="center"><img src="docs/alerts.png" alt="Alerts: new track, volume, charger, event, Focus and headphones connected"></p>
 
-Tudo pode ser ligado ou desligado em **Ajustes**, no ícone da Ilhota na barra de menus.
+- New track, volume and brightness, charger connected and low battery.
+- Event coming up and event starting.
+- Focus mode on or off.
+- Bluetooth headphones connected, with their battery level.
 
-## Instalar
+Everything can be turned on or off in **Settings**, from Ilhota's icon in the menu bar.
 
-1. Baixe o `Ilhota.dmg` em [Releases](../../releases/latest).
-2. Abra o arquivo e arraste a Ilhota para **Aplicativos**.
-3. Abra a Ilhota. Ela é assinada e notarizada pela Apple, então abre sem avisos.
+## Install
 
-Para a Ilhota abrir junto com o Mac: Ajustes → Geral → **Abrir ao iniciar sessão**.
+1. Download `Ilhota.dmg` from [Releases](../../releases/latest).
+2. Open the file and drag Ilhota into **Applications**.
+3. Open Ilhota. It is signed and notarized by Apple, so it opens without warnings.
 
-## Permissões
+To have Ilhota open when your Mac starts: Settings → General → **Open at login**.
 
-Nenhuma é obrigatória. Sem uma delas, só o recurso correspondente deixa de funcionar.
+## Permissions
 
-| Permissão | Para quê |
+None are required. Without one of them, only the matching feature stops working.
+
+| Permission | What for |
 | --- | --- |
-| Calendário | Mostrar e avisar dos seus eventos. |
-| Bluetooth | Avisar quando um fone conecta e mostrar a bateria. |
-| Acessibilidade | Esconder o aviso de volume do macOS e mostrar o brilho na ilha. A Ilhota só lê as teclas de volume, brilho e mídia. |
-| Gravação do áudio do sistema | Só se você ligar o waveform com o som real. O som é analisado na hora e nada é gravado. |
+| Calendar | Show your events and alert you about them. |
+| Bluetooth | Alert you when headphones connect and show their battery. |
+| Accessibility | Hide the macOS volume HUD and show brightness on the island. Ilhota only reads the volume, brightness and media keys. |
+| System audio recording | Only if you turn on the waveform with the real sound. The audio is analyzed on the fly and nothing is recorded. |
 
-**Privacidade:** a Ilhota não acessa a internet. Nada do que ela vê sai do seu Mac.
+**Privacy:** Ilhota does not access the internet. Nothing it sees leaves your Mac.
 
-## Compilar
+## Build
 
-Precisa do Xcode (ou das Command Line Tools) com Swift 6.
+Requires Xcode (or the Command Line Tools) with Swift 6.
 
 ```bash
-./build.sh            # gera build/Ilhota.app
-./build.sh --install  # copia para ~/Applications e abre
+./build.sh            # builds build/Ilhota.app
+./build.sh --install  # copies it to ~/Applications and opens it
 ```
 
-O macOS guarda as permissões pela assinatura do app. Para não ter que permitir tudo de novo a cada build,
-rode `./make-cert.sh` uma vez: ele cria um certificado local num chaveiro próprio, fora do projeto, e o
-`build.sh` passa a usá-lo.
+macOS stores permissions by the app's signature. So that you don't have to grant everything again on each build,
+run `./make-cert.sh` once: it creates a local certificate in its own keychain, outside the project, and
+`build.sh` starts using it.
 
-Para gerar o DMG assinado e notarizado (precisa de uma conta de desenvolvedor Apple), veja o começo do
+To build the signed and notarized DMG (requires an Apple developer account), see the top of
 `make-dmg.sh`.
 
-## Como funciona
+## How it works
 
-- **Música:** o macOS só deixa o MediaRemote (framework privado) responder a programas com identificador
-  `com.apple.*`. Por isso a música vem de um ajudante pequeno, `IlhotaMediaHelper`, assinado como
-  `com.apple.ilhota.mediahelper`, que conversa com o app em JSON.
-- **Teclas de volume e brilho:** um `CGEventTap` que só escuta os eventos de teclas especiais.
-- **Foco:** não existe API pública, então a Ilhota acompanha as mensagens do `donotdisturbd` no log do
-  sistema. Precisa de uma conta de administrador.
-- **Waveform real:** um *process tap* do CoreAudio e uma FFT em 6 faixas.
-- **Fones:** `IOBluetooth`, com propriedades de bateria não documentadas. Nem todo fone informa a bateria.
-- **Brilho:** `DisplayServices` (privado). **Bateria:** `IOPowerSources`. **Calendário:** EventKit.
+- **Music:** macOS only lets MediaRemote (a private framework) answer programs whose identifier starts with
+  `com.apple.*`. So the music comes from a small helper, `IlhotaMediaHelper`, signed as
+  `com.apple.ilhota.mediahelper`, which talks to the app in JSON.
+- **Volume and brightness keys:** a `CGEventTap` that only listens to the special key events.
+- **Focus:** there is no public API, so Ilhota follows the `donotdisturbd` messages in the system
+  log. It needs an administrator account.
+- **Real waveform:** a CoreAudio *process tap* and an FFT into 6 bands.
+- **Headphones:** `IOBluetooth`, with undocumented battery properties. Not every headset reports its battery.
+- **Brightness:** `DisplayServices` (private). **Battery:** `IOPowerSources`. **Calendar:** EventKit.
 
-Por usar APIs privadas, a Ilhota nunca vai estar na App Store, e uma atualização do macOS pode quebrar
-alguma parte.
+Because it uses private APIs, Ilhota will never be on the App Store, and a macOS update may break
+some part of it.
 
-## Desenvolvimento
+## Development
 
-`open -n build/Ilhota.app --args …` aceita:
+`open -n build/Ilhota.app --args …` accepts:
 
-| Opção | Efeito |
+| Option | Effect |
 | --- | --- |
-| `--demo` | Música e agenda de exemplo (usado nas imagens deste README) |
-| `--pin-expanded [--calendar \| --timers]` | Deixa a ilha aberta numa página |
-| `--peek track\|volume\|battery\|power\|device\|focus\|event\|timer` | Mostra um aviso |
-| `--settings <seção>` | Abre os Ajustes numa seção |
-| `--log-spectrum` | Escreve os níveis do waveform no terminal |
-| `--ignore-alcove` | Não se esconder quando o Alcove estiver aberto |
+| `--demo` | Sample music and calendar (used for the images in this README) |
+| `--pin-expanded [--calendar \| --timers]` | Keeps the island open on a page |
+| `--peek track\|volume\|battery\|power\|device\|focus\|event\|timer` | Shows an alert |
+| `--settings <section>` | Opens Settings at a section |
+| `--log-spectrum` | Prints the waveform levels to the terminal |
+| `--ignore-alcove` | Don't hide when Alcove is open |
 
-O ícone é desenhado em código: `Tools/make-icon.sh` gera `Resources/AppIcon.icns` a partir de `Tools/icon.swift`.
+The icon is drawn in code: `Tools/make-icon.sh` builds `Resources/AppIcon.icns` from `Tools/icon.swift`.
 
-## Créditos
+## Credits
 
-Inspirada no [Alcove](https://tryalcove.com), de Henrik Ruscon, e na Dynamic Island do iPhone.
+Inspired by [Alcove](https://tryalcove.com), by Henrik Ruscon, and by the iPhone's Dynamic Island.
+Ilhota is an independent project and is not affiliated with Alcove.
 
-## Licença
+## License
 
-[GPL-3.0](LICENSE). Você pode usar, estudar, mudar e redistribuir a Ilhota; quem distribuir uma versão
-modificada precisa publicar o código dela sob a mesma licença.
+[GPL-3.0](LICENSE). You can use, study, change and redistribute Ilhota; anyone who distributes a modified
+version must publish its source code under the same license.
